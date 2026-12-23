@@ -5244,7 +5244,9 @@ fn set_allowed_tokens_requires_the_configured_admin() {
 // ---------------------------------------------------------------------------
 
 fn setup_peer_vault(h: &Harness, admin: &Address) -> (Address, VaultClient<'static>) {
-    let id = h.env.register(Vault, (admin.clone(), BPS_DENOMINATOR, 0u32));
+    let id = h
+        .env
+        .register(Vault, (admin.clone(), BPS_DENOMINATOR, 0u32));
     let client = VaultClient::new(&h.env, &id);
     (id, client)
 }

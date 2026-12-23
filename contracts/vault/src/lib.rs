@@ -151,10 +151,9 @@ mod contract {
         DepositCapSet, EmergencyWithdraw, Env, Error, LargeWithdrawalThresholdSet, MinBalanceSet,
         OperationWindow, OperatorSet, ReserveSet, ReserveUpdate, SpendLimit, SpendWindow, String,
         TokenAllowlistUpdated, UpgradeRecord, VaultTransfer, Vec, Withdraw, WithdrawTo,
-        WithdrawalCosignerSet, BPS_DENOMINATOR,
-        DEFAULT_COOLDOWN_LEDGERS, DEFAULT_RESERVE_CAP_BPS, INSTANCE_BUMP, INSTANCE_THRESHOLD,
-        MAX_BALANCES_PER_CALL, MAX_COOLDOWN_LEDGERS, MAX_RESERVE_UPDATES,
-        MAX_VAULT_OPERATIONS_PER_WINDOW, PERSIST_BUMP, PERSIST_THRESHOLD,
+        WithdrawalCosignerSet, BPS_DENOMINATOR, DEFAULT_COOLDOWN_LEDGERS, DEFAULT_RESERVE_CAP_BPS,
+        INSTANCE_BUMP, INSTANCE_THRESHOLD, MAX_BALANCES_PER_CALL, MAX_COOLDOWN_LEDGERS,
+        MAX_RESERVE_UPDATES, MAX_VAULT_OPERATIONS_PER_WINDOW, PERSIST_BUMP, PERSIST_THRESHOLD,
         VAULT_OPERATION_WINDOW_SECS,
     };
     use payflow_common::load_instance_or_err;
@@ -1644,12 +1643,8 @@ mod contract {
 
             Self::transfer_out(&env, &token, &to_vault, amount)?;
 
-            let to_balance = dest.credit_from_vault(
-                &env.current_contract_address(),
-                &user,
-                &token,
-                &amount,
-            );
+            let to_balance =
+                dest.credit_from_vault(&env.current_contract_address(), &user, &token, &amount);
 
             VaultTransfer {
                 user,
