@@ -357,6 +357,17 @@ Emitted when the admin schedules a protocol fee change (#426). A later `FeePendi
 | `new_fee_bps` | `u32` |  | Protocol fee in basis points from `effective_at` on. |
 | `effective_at` | `u64` |  | First ledger sequence at which the new fee applies. |
 
+### `MandateActivated` (`mandate_activated`)
+
+Emitted once, on the first settled charge of a mandate created with a future activation ledger (#508). Mandates created without one are active from creation and never emit this event.
+
+| Field | Type | Topic | Description |
+| --- | --- | --- | --- |
+| `mandate_id` | `u64` | yes | ID of the activated mandate. |
+| `subscriber` | `Address` | yes | Account of the subscriber. |
+| `start_ledger` | `u32` |  | Ledger sequence at which the mandate was scheduled to activate. |
+| `ledger` | `u32` |  | Ledger sequence in which the activating charge settled. |
+
 ### `MandateCancelled` (`mandate_cancelled`)
 
 Emitted for each mandate cancelled without its subscriber asking, because its plan is gone (#428).
@@ -570,6 +581,7 @@ Emitted when a subscriber opens a new mandate against a plan.
 | `referrer` | `Option<Address>` |  | The referrer frozen into this mandate, if any. |
 | `referral_bps` | `u32` |  | The referral rate frozen into this mandate, in basis points of the merchant's share. |
 | `minimum_commitment` | `u32` |  | Minimum number of billing periods frozen into this mandate. |
+| `start_ledger` | `Option<u32>` |  | First ledger sequence at which the mandate may be charged (#508), or `None` when the mandate is active from creation. |
 
 ### `SubscribedMany` (`subscribed_many`)
 
@@ -725,6 +737,29 @@ Emitted when a subscriber sets, changes or releases the reserve earmarked for on
 | `mandate_id` | `u64` | yes | Mandate the reserve is earmarked for. |
 | `amount` | `i128` |  | New reserve for this mandate. 0 means the reserve was released. |
 | `reserved_total` | `i128` |  | Total reserved by `user` in `token` across all mandates afterwards. |
+
+### `TokenAllowlistUpdated` (`token_allowlist_updated`)
+
+Emitted when the admin replaces the vault's token allowlist (#421). An empty `tokens` list means every token is allowed.
+
+| Field | Type | Topic | Description |
+| --- | --- | --- | --- |
+| `admin` | `Address` | yes | Admin that updated the allowlist. |
+| `tokens` | `Vec<Address>` |  | Complete list of approved token addresses. Empty allows every token. |
+
+### `VaultTransfer` (`vault_transfer`)
+
+Emitted when an owner moves funds between two vault contracts that share the same admin/owner (#485). The move is one atomic operation authorized once by `user`.
+
+| Field | Type | Topic | Description |
+| --- | --- | --- | --- |
+| `user` | `Address` | yes | Owner whose balance moved; also the account that authorized the call. |
+| `token` | `Address` | yes | Token contract address of the transferred asset. |
+| `from_vault` | `Address` | yes | Vault contract the funds came from. |
+| `to_vault` | `Address` | yes | Vault contract that received and credited the funds. |
+| `amount` | `i128` |  | Amount of tokens moved. |
+| `from_balance` | `i128` |  | Remaining balance of `user` in the source vault. |
+| `to_balance` | `i128` |  | Updated balance of `user` in the destination vault. |
 
 ### `Withdraw` (`withdraw`)
 
