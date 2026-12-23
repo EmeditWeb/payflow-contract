@@ -726,6 +726,29 @@ Emitted when a subscriber sets, changes or releases the reserve earmarked for on
 | `amount` | `i128` |  | New reserve for this mandate. 0 means the reserve was released. |
 | `reserved_total` | `i128` |  | Total reserved by `user` in `token` across all mandates afterwards. |
 
+### `TokenAllowlistUpdated` (`token_allowlist_updated`)
+
+Emitted when the admin replaces the vault's token allowlist (#421). An empty `tokens` list means every token is allowed.
+
+| Field | Type | Topic | Description |
+| --- | --- | --- | --- |
+| `admin` | `Address` | yes | Admin that updated the allowlist. |
+| `tokens` | `Vec<Address>` |  | Complete list of approved token addresses. Empty allows every token. |
+
+### `VaultTransfer` (`vault_transfer`)
+
+Emitted when an owner moves funds between two vault contracts that share the same admin/owner (#485). The move is one atomic operation authorized once by `user`.
+
+| Field | Type | Topic | Description |
+| --- | --- | --- | --- |
+| `user` | `Address` | yes | Owner whose balance moved; also the account that authorized the call. |
+| `token` | `Address` | yes | Token contract address of the transferred asset. |
+| `from_vault` | `Address` | yes | Vault contract the funds came from. |
+| `to_vault` | `Address` | yes | Vault contract that received and credited the funds. |
+| `amount` | `i128` |  | Amount of tokens moved. |
+| `from_balance` | `i128` |  | Remaining balance of `user` in the source vault. |
+| `to_balance` | `i128` |  | Updated balance of `user` in the destination vault. |
+
 ### `Withdraw` (`withdraw`)
 
 Emitted when a subscriber pulls funds back out.

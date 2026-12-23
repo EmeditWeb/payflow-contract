@@ -115,7 +115,7 @@ The Rust enums remain the source of truth: [plan-registry errors](../contracts/p
 | 370 | `NoPendingFee` | `activate_fee` was called with no fee change pending. |
 | 371 | `FeeNotEffective` | The pending fee change has not reached its `effective_at` ledger. |
 
-## Vault (201–231)
+## Vault (201–233)
 
 | Code | Variant | Returned when |
 | --- | --- | --- |
@@ -147,5 +147,7 @@ The Rust enums remain the source of truth: [plan-registry errors](../contracts/p
 | 226 | `DuplicateReserve` | A bulk reserve update contains a mandate more than once. |
 | 230 | `CosignerNotSet` | `remove_withdrawal_cosigner` was called for a subscriber who has no co-signer. |
 | 231 | `InvalidCooldown` | The constructor was given a cooldown longer than 30 days of ledgers. |
+| 232 | `VaultOwnerMismatch` | A cross-vault transfer or trust registration was attempted between vaults with different admins/owners. |
+| 233 | `VaultNotTrusted` | `credit_from_vault` was called by a vault that the destination's admin has not registered as a trusted peer. |
 
 When adding a new error, append it to the relevant enum and update this catalog in the same change. Clients should match on the numeric code and handle unknown future codes gracefully.
